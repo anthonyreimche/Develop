@@ -1,7 +1,7 @@
 {
   "id": "safelight.develop",
   "name": "Develop",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Edit the open photo on the canvas, with zoom, soft proof and colour assessment.",
   "author": "Anthony Reimche",
   "main": "dist/index.js",
@@ -17,5 +17,5 @@
     "proof"
   ],
   "repository": "anthonyreimche/Develop",
-  "minAppVersion": "3.2.0"
+  "minAppVersion": "3.2.10"
 }

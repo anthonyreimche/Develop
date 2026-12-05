@@ -14,9 +14,10 @@ export function developCss(t: UiTokens): string {
 :where(.${C}-empty) { text-align: center; color: ${t.textMuted}; }
 :where(.${C}-empty-title) { font-size: 0.875rem; line-height: 1.25rem; }
 :where(.${C}-empty-hint) { font-size: 0.75rem; line-height: 1rem; }
-:where(.${C}-status) { display: flex; width: 100%; align-items: center; justify-content: space-between; }
-:where(.${C}-controls) { display: flex; align-items: center; gap: 12px; }
-:where(.${C}-photo) { display: flex; min-width: 0; align-items: center; gap: 12px; }
+:where(.${C}-status) { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; }
+:where(.${C}-controls) { display: flex; min-width: 0; align-items: center; justify-content: flex-end; gap: 12px; }
+:where(.${C}-controls > *) { flex-shrink: 0; }
+:where(.${C}-photo) { display: flex; flex-shrink: 0; max-width: 45%; overflow: hidden; align-items: center; gap: 12px; }
 :where(.${C}-name) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 `;
 }

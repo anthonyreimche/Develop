@@ -43,6 +43,22 @@ describe("activate", () => {
     expect(selectors.length).toBeGreaterThan(0);
     for (const s of selectors) expect(s.startsWith(":where(")).toBe(true);
   });
+
+  // With many extensions the status bar is wider than the window. The photo's
+  // side keeps its room (its name cut first, nothing overlapping), and the
+  // controls' side shrinks, so core's develop-toolbar slot moves what doesn't
+  // fit behind its » button and the zoom controls stay in view.
+  it("lets the controls' side shrink in a full status bar, and keeps the photo's side whole", () => {
+    const css = rig().stylesheets[0].css;
+    const rule = (part: string) => css.split("\n").find((line) => line.startsWith(`:where(.sl-develop-${part})`)) ?? "";
+    expect(rule("controls")).toMatch(/min-width: 0/);
+    expect(rule("controls")).toMatch(/justify-content: flex-end/);
+    expect(rule("controls > *")).toMatch(/flex-shrink: 0/);
+    expect(rule("status")).toMatch(/gap: 12px/);
+    expect(rule("photo")).toMatch(/flex-shrink: 0/);
+    expect(rule("photo")).toMatch(/max-width: 45%/);
+    expect(rule("photo")).toMatch(/overflow: hidden/);
+  });
 });
 
 describe("DevelopView", () => {
