@@ -22,11 +22,17 @@ export interface Rig {
   stylesheets: StylesheetContribution[];
   /** The options of each culling-shortcut mount still mounted. */
   culling: CullingShortcutOptions[];
+  /** Every key the extension asked api.i18n for, in any language. */
+  asked: Set<string>;
 }
 
 export function photo(id: string, extra: Partial<CatalogPhoto> & { copyName?: string } = {}): CatalogPhoto {
   return { id, filename: `${id}.ARW`, ...extra };
 }
+
+/** Fills `{name}` placeholders the way core does; plural forms aren't needed here. */
+const fill = (text: string, values?: Readonly<Record<string, string | number>>): string =>
+  text.replace(/\{(\w+)\}/g, (token, name: string) => (values?.[name] === undefined ? token : String(values[name])));
 
 const marker = (name: string) => () => <span data-control={name} />;
 
@@ -40,8 +46,17 @@ function ZoomControls({ zoom, onChange }: ZoomControlsProps) {
 }
 
 /** `photoMetadata: false` stands for a Safelight before 3.2.8, without
- *  PhotoMetadataControl. */
-export function fakeApi({ photoMetadata = true }: { photoMetadata?: boolean } = {}): Rig {
+ *  PhotoMetadataControl. `messages` translates keys into `language`. */
+export function fakeApi({
+  photoMetadata = true,
+  language = "en",
+  messages = {},
+}: { photoMetadata?: boolean; language?: string; messages?: Record<string, string> } = {}): Rig {
+  const asked = new Set<string>();
+  const t = (key: string, values?: Readonly<Record<string, string | number>>): string => {
+    asked.add(key);
+    return fill(messages[key] ?? key, values);
+  };
   const modules: ModuleContribution[] = [];
   const stylesheets: StylesheetContribution[] = [];
   const culling: CullingShortcutOptions[] = [];
@@ -63,6 +78,13 @@ export function fakeApi({ photoMetadata = true }: { photoMetadata?: boolean } = 
     registerModule: (c) => void modules.push(c),
     registerStylesheet: (c) => void stylesheets.push(c),
     ui: { tokens: { textMuted: "var(--color-text-muted)" } },
+    i18n: {
+      t,
+      useT: () => t,
+      language: () => language,
+      useLanguage: () => language,
+      onChange: () => () => {},
+    },
     components: {
       DevelopCanvas,
       ZoomControls,
@@ -100,5 +122,6 @@ export function fakeApi({ photoMetadata = true }: { photoMetadata?: boolean } = 
     modules,
     stylesheets,
     culling,
+    asked,
   };
 }

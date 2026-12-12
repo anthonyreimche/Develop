@@ -37,11 +37,11 @@ function u(e) {
 `;
 }
 function d() {
-	let n = c();
+	let n = c(), r = t.i18n.useT();
 	return e.useEffect(() => () => o(null), []), /* @__PURE__ */ e.createElement(e.Fragment, null, t.components.PhotoMetadataControl && /* @__PURE__ */ e.createElement(f, null), /* @__PURE__ */ e.createElement(t.components.DevelopCanvas, {
 		zoom: n,
 		onZoomChange: o,
-		empty: /* @__PURE__ */ e.createElement("div", { className: `${l}-empty` }, /* @__PURE__ */ e.createElement("p", { className: `${l}-empty-title` }, "No photo selected"), /* @__PURE__ */ e.createElement("p", { className: `${l}-empty-hint` }, "Select a photo in Library to begin editing"))
+		empty: /* @__PURE__ */ e.createElement("div", { className: `${l}-empty` }, /* @__PURE__ */ e.createElement("p", { className: `${l}-empty-title` }, r("No photo selected")), /* @__PURE__ */ e.createElement("p", { className: `${l}-empty-hint` }, r("Select a photo in Library to begin editing")))
 	}));
 }
 function f() {

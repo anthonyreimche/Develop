@@ -30,6 +30,7 @@ export function developCss(t: UiTokens): string {
 // would step a grid row that Develop doesn't have.
 export function DevelopView() {
   const zoom = useZoom();
+  const t = api.i18n.useT();
   React.useEffect(() => () => setZoom(null), []);
   return (
     <>
@@ -39,8 +40,8 @@ export function DevelopView() {
         onZoomChange={setZoom}
         empty={
           <div className={`${C}-empty`}>
-            <p className={`${C}-empty-title`}>No photo selected</p>
-            <p className={`${C}-empty-hint`}>Select a photo in Library to begin editing</p>
+            <p className={`${C}-empty-title`}>{t("No photo selected")}</p>
+            <p className={`${C}-empty-hint`}>{t("Select a photo in Library to begin editing")}</p>
           </div>
         }
       />
